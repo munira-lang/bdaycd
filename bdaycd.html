@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BIRTHDAY COUNTDOWN</title>
+  <style>
+    /* We hide the whole page content by default until the password is correct */
+    #everything {
+      display: none; 
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #fce4ec;
+      color: #333;
+      min-height: 100vh;
+      margin: 0;
+      justify-content: center;
+      align-items: center;
+    }
+    
+    .container {
+      text-align: center;
+      background: white;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      max-width: 500px;
+      width: 90%;
+      margin: auto;
+    }
+
+    h1 { color: #e91e63; }
+    .subtitle { color: #777; margin-bottom: 25px; }
+
+    /* Timer Styles */
+    #countdown { display: flex; justify-content: center; gap: 15px; margin: 30px 0; }
+    .time-box { background: #e91e63; color: white; padding: 15px; border-radius: 10px; min-width: 60px; }
+    .time-box span { display: block; }
+    .number { font-size: 28px; font-weight: bold; }
+    .label { font-size: 12px; text-transform: uppercase; margin-top: 5px; }
+
+    /* Button and Message Styles */
+    button { background: #333; color: white; border: none; padding: 15px 30px; font-size: 16px; border-radius: 25px; cursor: pointer; }
+    button:hover { background: #e91e63; }
+    #secretMessage { display: none; margin-top: 25px; padding: 25px; background: #fff0f5; border-radius: 10px; border-left: 5px solid #e91e63; text-align: left; }
+  </style>
+</head>
+<body>
+
+  <!-- --- JAVASCRIPT PASSWORD GATE --- -->
+  <script>
+    // 1. SET YOUR PASSWORD HERE (Change 'love' to whatever you want)
+    const correctPassword = "mustafa13"; 
+    
+    // Ask the user for the password immediately
+    const userGuess = prompt("Enter password:");
+
+    if (userGuess === correctPassword) {
+      // If correct, wait for the page to load, then show the content
+      window.onload = function() {
+        document.getElementById("everything").style.display = "flex";
+      };
+    } else {
+      // If wrong, alert them and leave the page completely blank
+      alert("Wrong password! Access denied.");
+      window.stop(); // Stops loading the rest of the page
+    }
+  </script>
+
+  <!-- --- HTML CONTENT (Only shows if password is correct) --- -->
+  <div id="everything">
+    <div class="container">
+      <p class="subtitle">Counting down the seconds...</p>
+      
+      <div id="countdown">
+        <div class="time-box"><span class="number" id="days">00</span><span class="label">Days</span></div>
+        <div class="time-box"><span class="number" id="hours">00</span><span class="label">Hours</span></div>
+        <div class="time-box"><span class="number" id="minutes">00</span><span class="label">Mins</span></div>
+        <div class="time-box"><span class="number" id="seconds">00</span><span class="label">Secs</span></div>
+      </div>
+
+      <button id="revealBtn">Click here.💌</button>
+
+      <div id="secretMessage">
+        <h3>To my Teddybear,</h3>
+        <p>The official countdown to your birthday starts now! i wantwd you to have a daily reminder of how excited I am to celebrate you. every second ticking down is just one step closer to your special day</p>
+        <p>Iloveyou.</p>
+        <h3>Love, Rasmalai.</h3>
+      </div>
+    </div>
+  </div>
+
+  <!-- --- TIMER LOGIC --- -->
+  <script>
+    const birthdayDate = new Date("August 13, 2026 00:00:00").getTime();
+
+    const timerInterval = setInterval(function() {
+      const now = new Date().getTime();
+      const distance = birthdayDate - now;
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById("days").innerText = days < 10 ? "0" + days : days;
+      document.getElementById("hours").innerText = hours < 10 ? "0" + hours : hours;
+      document.getElementById("minutes").innerText = minutes < 10 ? "0" + minutes : minutes;
+      document.getElementById("seconds").innerText = seconds < 10 ? "0" + seconds : seconds;
+
+      if (distance < 0) {
+        clearInterval(timerInterval);
+        document.getElementById("countdown").innerHTML = "<h2>It's your birthday!! 🎉🎂</h2>";
+      }
+    }, 1000);
+
+    const revealBtn = document.getElementById("revealBtn");
+    const secretMessage = document.getElementById("secretMessage");
+    revealBtn.addEventListener("click", function() {
+      secretMessage.style.display = "block";
+      revealBtn.style.display = "none"; 
+    });
+  </script>
+
+</body>
+</html>
